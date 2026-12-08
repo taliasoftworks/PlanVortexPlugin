@@ -39,6 +39,8 @@ TikTok needs the user's own choices, with nothing picked for them: who can see t
 
 Pass media as a public `https` URL to `upload_media`, then put the returned ids in `files`. Accepted formats: jpg, jpeg, png, gif, mp4, heic and heif.
 
+Before an image or video goes to TikTok, ask whether it was made or edited with AI (an AI voice counts), unless you generated it yourself or the user already said. If it was, pass `ai_generated: true` to `upload_media`, and the tool in `ai_tool` if they named one: TikTok then shows its AI-generated label. Do not decide it from how the file looks or from its name. If the user does not know, leave `ai_generated` out: PlanVortex reads the AI mark the file itself carries in its metadata.
+
 When PlanVortex is connected to Claude as a remote connector it cannot read files on the user's computer. If the user attached an image to the chat, you cannot hand that file to PlanVortex: ask for a public link to it, or create the post as a draft and tell them to add the image in the PlanVortex panel. (A local file path only works when the user runs the PlanVortex MCP server on their own machine.)
 
 ## 4. Date and time
