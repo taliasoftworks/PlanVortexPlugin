@@ -6,3 +6,6 @@ evals/results/
 Thumbs.db
 desktop.ini
 __MACOSX/
+
+# Lo que escribe scripts/build-openai.mjs: el ZIP que se sube al portal de OpenAI.
+dist/
