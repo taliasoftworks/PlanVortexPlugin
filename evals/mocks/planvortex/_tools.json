@@ -156,7 +156,7 @@
     {
       "name": "get_plan_use",
       "title": "Get plan usage",
-      "description": "What the organization's plan allows and what it has already used: accounts, storage and integrations. Check this before promising the user a connected account — a plan limit is not a transient error and retrying never fixes it. PUBLICATIONS ARE UNLIMITED on every plan: the count is reported for context and has no ceiling, so never refuse to schedule posts over it. What can stop a batch is rate — a per-hour cap per account and a daily cap per network, both in get_social_limits — and that one IS transient: waiting fixes it.",
+      "description": "What the organization's plan allows and what it has already used: accounts, integrations and how much can still be uploaded today. Check this before promising the user a connected account — a plan limit is not a transient error and retrying never fixes it. PUBLICATIONS ARE UNLIMITED on every plan: the count is reported for context and has no ceiling, so never refuse to schedule posts over it. What can stop a batch is rate — a per-hour cap per account and a daily cap per network, both in get_social_limits — and that one IS transient: waiting fixes it. STORAGE IS UNLIMITED too. What has a limit is how much is uploaded in a day (daily_upload_mb), shared by every organization of the client: it resets at midnight, and deleting files does not free it up.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1080,7 +1080,7 @@
     {
       "name": "upload_media",
       "title": "Upload an image or video",
-      "description": "Put an image or video into an organization's file library and get back the id that create_publication consumes in files. A public https URL. This server runs in HTTP mode, so a local path would be a path on the SERVER, not on the user's machine, and is refused. Accepted formats: jpg, jpeg, png, gif, mp4, heic, heif.",
+      "description": "Put an image or video into an organization's file library and get back the id that create_publication consumes in files. Absolute path to a local file, or a public https URL. Local paths only work because this server runs on the user's own machine, and only inside the directories the server was allowed to read. Accepted formats: jpg, jpeg, png, gif, mp4, heic, heif. Upload a file when you are going to use it: the library is not an archive, and a file that nobody uses is deleted after 30, 60 or 90 days, depending on the plan. Files in a scheduled post are kept until it goes out; a draft does not keep its files.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
