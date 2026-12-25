@@ -13,14 +13,9 @@ The plugin also brings the PlanVortex connector itself, with the tools those ski
 ## Get started
 
 1. You need a PlanVortex account. Every plan works, the free one included: sign up at [planvortex.com](https://planvortex.com).
-2. Install the plugin from Claude's directory. Until it is listed there, add this repository as a marketplace: in Claude Code, run the commands below; on claude.ai, go to Customize, Plugins, Add, Add marketplace, and paste the repository's URL.
+2. Install the plugin from Claude's directory, in claude.ai or in Claude Code.
 3. Connect PlanVortex from the plugin's Connectors tab and sign in with your PlanVortex account. Installing the plugin does not connect anything by itself.
 4. Connect your social accounts in the PlanVortex panel, on the Accounts page. Claude sees them as soon as they are there.
-
-```
-/plugin marketplace add taliasoftworks/PlanVortexPlugin
-/plugin install planvortex@planvortex
-```
 
 Then ask things like "schedule this for Thursday at ten on Instagram and LinkedIn", "what did people comment this week?" or "how did last month go?".
 
