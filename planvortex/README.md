@@ -36,8 +36,6 @@ To take the access away, remove the PlanVortex connector in Claude (Customize, C
 
 ## Support
 
-The [help center](https://planvortex.com/en/docs/help) explains how to connect each network and how the panel works, and [AI assistants](https://planvortex.com/en/docs/ai-assistants) covers this plugin and the connector.
-
 Write to [contact@planvortex.com](mailto:contact@planvortex.com) or open an issue in this repository.
 
 ## License
