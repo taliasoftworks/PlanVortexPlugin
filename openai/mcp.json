@@ -8,6 +8,8 @@
                 "com.openai": {
                     "auth": {
                         "type": "oauth",
+                        "authorizationUrl": "https://auth.planvortex.com/realms/PlanVortex/protocol/openid-connect/auth",
+                        "tokenUrl": "https://auth.planvortex.com/realms/PlanVortex/protocol/openid-connect/token",
                         "client": {
                             "mode": "provided",
                             "clientId": "mcp-chatgpt",

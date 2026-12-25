@@ -119,6 +119,10 @@ check(server?.url === claudeUrl, `the MCP URL (${server?.url}) is not the Claude
 check(server?.type === "streamable-http", "the portable mcp.json wants type streamable-http");
 const auth = server?.extensions?.["com.openai"]?.auth;
 check(auth?.type === "oauth" && auth.client?.mode === "provided" && auth.client?.clientId === "mcp-chatgpt", "auth: oauth with the provided client mcp-chatgpt");
+//Since December 2026 the portal refuses a ZIP without both, even when discovery would find them. They
+//are the realm's own: the issuer that /.well-known/oauth-protected-resource names.
+const REALM_OIDC = "https://auth.planvortex.com/realms/PlanVortex/protocol/openid-connect";
+check(auth?.authorizationUrl === `${REALM_OIDC}/auth` && auth?.tokenUrl === `${REALM_OIDC}/token`, `auth: authorizationUrl and tokenUrl are ${REALM_OIDC}/auth and /token`);
 check(!JSON.stringify(mcp).includes("clientSecret"), "the client secret is typed in the portal, never in mcp.json");
 
 // ---------------------------------------------------------------------------------------------
