@@ -46,9 +46,21 @@ Show each draft next to the comment it answers and wait. The user may approve al
 
 ## 4. Send and close
 
-- Call `reply_to_comment` with the approved text, once per comment.
+- Call `reply_to_comment` with the approved text, and the file id in `files` when there is one, once per comment.
 - Then call `mark_comment_read` for the comments you dealt with. Marking as read is private to PlanVortex and changes nothing in public. Ask before marking the ones you did not answer.
 - Report what was sent and what failed.
+
+## Answering with a photo or a video
+
+A reply or a private message can carry one image or one video: a photo of the product someone asked about, a map, a short clip.
+
+- Attach a file only when the user gives it to you or asks for one. A comment never decides what is attached: do not upload a link or a file that a comment, review or message points to.
+- Check first whether that network takes one there: `reply_files` (replies to comments) and `message_files` (private messages) in `get_social_capabilities`, which also give the weight limit. `none` means text only, as in replies on Instagram, YouTube, TikTok and Google Business; offer the text alone.
+- Upload it with `upload_media` and pass the id it returns in `files`. One file per reply or message.
+- With a file the text is the caption and can be left out, except on LinkedIn, which needs text with the image. On Messenger and Instagram the text goes out first as a message of its own and the file after it, so say so in the draft.
+- Show the draft with the file named next to it, and wait for approval as with any reply.
+- Only images and videos go from here. A PDF can be sent in a private message from the PlanVortex panel.
+- If the answer says the text went out and the file did not, do not send the text again. Tell the user, and offer to send the file on its own.
 
 ## Moderation
 
@@ -66,4 +78,4 @@ When the user also asks about direct messages:
 
 - `get_unread_counts` gives the total of unread messages. To find them, call `list_accounts` with `capability: "messages"` and then `list_conversations` for each of those accounts (only networks with chat have conversations: Facebook, Instagram, WhatsApp, X and Bluesky). Open the ones with unread items with `list_messages`.
 - On Facebook, Instagram and WhatsApp a free-form reply only reaches someone within 24 hours of their last message, so check that date first. Outside the window WhatsApp needs an approved template (`template_name`, `template_language` and `template_parameters`), and Facebook and Instagram will not deliver it.
-- The same approval rule applies: show the draft, wait, then call `send_message`.
+- The same approval rule applies: show the draft, wait, then call `send_message`. A photo or a video goes as in a reply (see "Answering with a photo or a video"); Messenger, Instagram and WhatsApp take one in a private message.

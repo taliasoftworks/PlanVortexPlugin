@@ -1,7 +1,7 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "planvortex",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Schedule posts, answer comments and reviews, and report results across your social networks with PlanVortex, from a conversation.",
     "author": {
         "name": "Talia Softworks, S.L.",
