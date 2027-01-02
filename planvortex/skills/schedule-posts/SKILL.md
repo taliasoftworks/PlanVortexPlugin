@@ -59,11 +59,16 @@ Before calling `create_publication`, show one block per account with:
 - the media, and on Pinterest the board and the link
 - whether it will be scheduled (`ready`) or saved as a draft (`draft`)
 
+When you prepared two or more posts together (a launch, a week, one text for several networks), also suggest a short name to group them, such as "January launch". It lets the user ask for those posts later and compare them with the rest. The name is theirs to change or refuse, and a single post needs no group.
+
 Wait for an explicit yes. If the user wants to review it in the PlanVortex panel first, use `state: "draft"`.
 
 ## 6. Create and report
 
 - Call `create_publication` once per account: one post, one account. `state: "ready"` publishes or schedules it, `"draft"` only saves it.
+- If the user accepted a group name, pass exactly that name in `group` on every call. The first post creates the group and the others join it.
+- Pass `written_with_assistant: true` when you wrote the text. Leave it out when the user wrote or dictated it, or when you only corrected it. It is for comparing the posts an AI wrote with the rest, and it is not sent to the network.
+- If your `create_publication` has no `group` or `written_with_assistant`, leave them out and do not mention them.
 - Report each result. A post in `withErrors` did not go out: read it with `get_publication`, explain its `publication_errors` in plain words, fix it with `update_publication` and, if needed, `retry_publication`.
 - An Instagram video in state `publishing` is still being processed by the network. It has not failed, and creating it again would publish it twice.
 - If a call times out, look for the post with `list_publications` before creating it again.
@@ -74,7 +79,8 @@ Wait for an explicit yes. If the user wants to review it in the PlanVortex panel
 
 - "What do I have scheduled?": `list_publications` with `state: ["ready"]` and a date range. `ready` is what people call scheduled.
 - "Why didn't my post go out?": `list_publications` with `state: ["withErrors"]`, then `get_publication`. A disconnected account (see `list_accounts`) is the most common cause.
-- Text, media and date of a post that has not gone out yet change with `update_publication`. A published post cannot be edited or deleted from here; the user does that in the PlanVortex panel or on the network.
+- Text, media and date of a post that has not gone out yet change with `update_publication`. A published post cannot be edited or deleted from here; the user does that in the PlanVortex panel or on the network. Its group is the exception: `update_publication` with only `group` puts a published post in a group, and an empty string takes it out.
+- "How did the January launch do?": `get_group_results` with that name in `group`. It measures the whole group and compares it with the user's usual posts on the same networks. If you do not have that tool, use `list_publications` with that name in `group`, then `get_publication_stats` for the posts that went out.
 
 ## A week of posts
 
